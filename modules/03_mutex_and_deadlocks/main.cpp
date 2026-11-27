@@ -8,7 +8,7 @@ void f(){
 	a=3;
 }
 void g(){
-	b=a;
+	//b=a; causes race
 }
 int main(){
 	thread t(f);
