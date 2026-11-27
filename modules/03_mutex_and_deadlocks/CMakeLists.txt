@@ -1,0 +1,3 @@
+add_executable(03_mutex_and_deadlocks main.cpp)
+target_link_libraries(03_mutex_and_deadlocks PRIVATE concurrency_lab)
+add_test(NAME module_03_mutex COMMAND 03_mutex_and_deadlocks)
