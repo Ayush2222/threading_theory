@@ -1,0 +1,3 @@
+add_executable(test_concurrency test_concurrency.cpp)
+target_link_libraries(test_concurrency PRIVATE concurrency_lab)
+add_test(NAME unit_concurrency_suite COMMAND test_concurrency)

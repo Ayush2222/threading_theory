@@ -1,0 +1,3 @@
+add_executable(01_thread_lifecycle main.cpp)
+target_link_libraries(01_thread_lifecycle PRIVATE concurrency_lab)
+add_test(NAME module_01_lifecycle COMMAND 01_thread_lifecycle)
