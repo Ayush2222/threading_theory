@@ -1,8 +1,9 @@
 ## 2026-11-27 — Module 3: Unsynchronized Data Race Observed
 
-- **Context:** Running multi-threaded account operations in `modules/03_mutex_and_deadlocks/main.cpp` under ThreadSanitizer (`tsan` preset with `setarch "$(uname -m)" -R`).
+- **Context:** Running `03_mutex_and_deadlocks` in `modules/03_mutex_and_deadlocks/main.cpp` under ThreadSanitizer (`tsan` preset with `setarch "$(uname -m)" -R`).
 - **Observed Warning:**
-  ```text
+
+```text
 WARNING: ThreadSanitizer: data race (pid=3950)
   Read of size 4 at 0xaaaaaaac0010 by thread T2:
     #0 g() /home/ayush/threading2/cpp20-concurrency-lab/modules/03_mutex_and_deadlocks/main.cpp:11 (03_mutex_and_deadlocks+0x1140) (BuildId: 1585b32f48add42e5bf3143d33befc440e3ff28a)
@@ -35,3 +36,6 @@ WARNING: ThreadSanitizer: data race (pid=3950)
     #2 main /home/ayush/threading2/cpp20-concurrency-lab/modules/03_mutex_and_deadlocks/main.cpp:14 (03_mutex_and_deadlocks+0xec0) (BuildId: 1585b32f48add42e5bf3143d33befc440e3ff28a)
 
 SUMMARY: ThreadSanitizer: data race /home/ayush/threading2/cpp20-concurrency-lab/modules/03_mutex_and_deadlocks/main.cpp:11 in g()
+```
+
+- **What Happened:** Thread `T1` wrote 4 bytes to global variable `a` (`main.cpp:8`) while thread `T2` read 4 bytes from `a` (`main.cpp:11`) without synchronization, resulting in an unsynchronized data race.
