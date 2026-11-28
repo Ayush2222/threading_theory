@@ -43,13 +43,18 @@ class threadsafe_stack{
 			return data.empty();
 		}
 };
+//breaks: std::stack<int> st;
 threadsafe_stack<int> st;
 void f(){
 	for(int i=0;i<10000;i++){
 		st.push(i);
 	}
 	for(int i=0;i<10000;i++){
-		if((*st.pop())%1000==0)std::cout<<i<<"\n";
+		if((*st.pop())%1000==0){
+		//if((st.top())%1000==0){
+		//	st.pop();
+			std::cout<<i<<"\n";
+		}
 	}
 }
 int main(){
