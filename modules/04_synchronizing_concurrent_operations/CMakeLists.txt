@@ -1,0 +1,3 @@
+add_executable(04_synchronizing_concurrent_operations main.cpp)
+target_link_libraries(04_synchronizing_concurrent_operations PRIVATE concurrency_lab)
+add_test(NAME module_04_synchronization COMMAND 04_synchronizing_concurrent_operations)
