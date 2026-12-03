@@ -6,9 +6,11 @@ namespace messaging{
 	class receiver{
 		queue q;
 		public:
+		//usage: implicit conversion
 		operator sender(){
 			return sender(&q);
 		}
+		//releases a dispactcher
 		dispatcher wait(){
 			return dispatcher(&q);
 		}
