@@ -39,11 +39,11 @@ cpp20-concurrency-lab/
 
 | Module | Topic | Focus Areas | Status |
 | :--- | :--- | :--- | :--- |
-| `01_thread_lifecycle` | Thread Lifecycle | `std::thread`, `std::jthread`, RAII ownership, joining invariants | Active |
-| `02_cooperative_cancellation` | Cooperative Cancellation | `std::stop_source`, `std::stop_token`, `std::stop_callback` | Planned |
-| `03_mutex_and_deadlocks` | Mutexes & Deadlocks | Data races, `std::mutex`, `std::scoped_lock`, `std::shared_mutex`, lock ordering | Active |
-| `04_interruptible_queue` | Interruptible Queue | `std::condition_variable_any`, bounded/unbounded producer-consumer queues | Planned |
-| `05_cpp20_sync_primitives` | C++20 Sync Primitives | `std::latch`, `std::barrier`, `std::counting_semaphore` | Planned |
+| `01_thread_lifecycle` | Thread Lifecycle | `std::thread`, `std::jthread`, RAII ownership, joining invariants | Done |
+| `02_cooperative_cancellation` | Cooperative Cancellation | `std::stop_source`, `std::stop_token`, `std::stop_callback` | Done |
+| `03_mutex_and_deadlocks` | Mutexes & Deadlocks | Data races, `std::mutex`, `std::scoped_lock`, `std::shared_mutex`, lock ordering | Completed |
+| `04_interruptible_queue` | Interruptible Queue | `std::condition_variable_any`, bounded/unbounded producer-consumer queues | Completed |
+| `05_cpp20_sync_primitives` | C++20 Sync Primitives | `std::latch`, `std::barrier`, `std::counting_semaphore` | Active |
 | `06_cancellable_thread_pool` | Cancellable Thread Pool | Work dispatch, graceful shutdown, exception propagation | Planned |
 
 ---
