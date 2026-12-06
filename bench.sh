@@ -10,7 +10,7 @@ fi
 
 CXX="${CXX:-g++-13}"
 WARMUPS="${WARMUPS:-5}"
-RUNS="${RUNS:-30}"
+RUNS="${RUNS:-30000}"
 
 build_release() {
     local arg="$1"
@@ -37,7 +37,7 @@ for arg in "$@"; do
 done
 
 echo "=== Hyperfine (warmups=${WARMUPS}, runs=${RUNS}) ==="
-hyperfine --warmup "$WARMUPS" --runs "$RUNS" --export-json bench_results.json "${BINS[@]}"
+hyperfine -N --warmup "$WARMUPS" --runs "$RUNS" "${BINS[@]}"
 
 for bin in "${BINS[@]}"; do
     echo -e "\n=== perf stat (${bin}) ==="

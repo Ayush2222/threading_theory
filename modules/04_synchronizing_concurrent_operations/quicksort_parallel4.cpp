@@ -86,7 +86,7 @@ int main() {
     for (unsigned t = 1; t < hc; t <<= 1) ++max_depth;
 
     int count = 1;
-    while (count <= 1000000000) {
+    while (count <= 100000) {
         std::vector<int> l = make_random_vec(gen, static_cast<std::size_t>(count));
         std::vector<int> l2(l);
 
