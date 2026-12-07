@@ -10,7 +10,7 @@ fi
 
 CXX="${CXX:-g++-13}"
 WARMUPS="${WARMUPS:-5}"
-RUNS="${RUNS:-30000}"
+RUNS="${RUNS:-30}"
 
 build_release() {
     local arg="$1"
