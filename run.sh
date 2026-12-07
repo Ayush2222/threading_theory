@@ -38,7 +38,7 @@ if [[ -n "${ARG}" && "${ARG}" == *.cpp ]]; then
 fi
 
 # Mode 2 & 3: Full CMake workflow (single target or entire CTest suite)
-if [[ ! -d "build/${PRESET}" ]]; then
+if [[ ! -f "build/${PRESET}/build.ninja" ]]; then
     cmake --preset "${PRESET}"
 fi
 

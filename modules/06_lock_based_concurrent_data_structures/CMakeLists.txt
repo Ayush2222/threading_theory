@@ -1,0 +1,3 @@
+add_executable(06_lock_based_concurrent_data_structures main.cpp)
+target_link_libraries(06_lock_based_concurrent_data_structures PRIVATE concurrency_lab)
+add_test(NAME module_06_lock_based_concurrent_data_structures COMMAND 06_lock_based_concurrent_data_structures)
