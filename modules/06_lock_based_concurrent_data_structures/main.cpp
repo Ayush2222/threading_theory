@@ -48,8 +48,8 @@ class threadsafe_stack{
 
 std::vector<int> generateRandomVector(std::size_t s, int min_val, int max_val) {
     // 1. Seed the engine once across all function calls
-    static std::random_device rd;
-    static std::mt19937 gen(rd());
+    thread_local static std::random_device rd;
+    thread_local static std::mt19937 gen(rd());
 
     std::uniform_int_distribution<int> distrib(min_val, max_val);
 
@@ -63,14 +63,14 @@ std::vector<int> generateRandomVector(std::size_t s, int min_val, int max_val) {
 
     return result;
 }
+threadsafe_stack<int> st;
 void f(){
      std::size_t s = 10000;
      const int max = 10000;
-     threadsafe_stack<int> st;
      std::vector<int> random_nums = generateRandomVector(s, 1, max);
      for(int i =0;i<(int)s;i++){
-         if(random_nums[i]<=max/2 && !st.empty()){
-            st.pop();
+         if(random_nums[i]<=max/2){
+            try{st.pop();}catch(const empty_stack&){st.push(random_nums[i]);}
          }else{
             st.push(random_nums[i]);
          }
