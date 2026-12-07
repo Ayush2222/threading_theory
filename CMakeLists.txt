@@ -12,9 +12,12 @@ find_package(Threads REQUIRED)
 
 add_library(concurrency_warnings INTERFACE)
 if(MSVC)
-    target_compile_options(concurrency_warnings INTERFACE /W4 /permissive-)
+    target_compile_options(concurrency_warnings INTERFACE /W4 /permissive- /FAs)
 else()
-    target_compile_options(concurrency_warnings INTERFACE -Wall -Wextra -Wpedantic -Wshadow)
+    target_compile_options(concurrency_warnings INTERFACE
+        -Wall -Wextra -Wpedantic -Wshadow
+        -save-temps=obj -fverbose-asm
+    )
 endif()
 
 if(ENABLE_TSAN)
