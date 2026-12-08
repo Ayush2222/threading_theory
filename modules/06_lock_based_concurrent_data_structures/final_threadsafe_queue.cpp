@@ -22,7 +22,7 @@ class threadsafe_queue{
         std::unique_lock<std::mutex> wait_for_data(){
             std::unique_lock<std::mutex> head_lock(head_mutex);
             data_cond.wait(head_lock, [&]{return head.get()!=get_tail();});
-            return std::move(head_lock);
+            return head_lock;//removed_move_nrvo_optimization;
         }
         std::unique_ptr<node> wait_pop_head(){
             std::unique_lock<std::mutex> head_lock(wait_for_data());
@@ -47,7 +47,7 @@ class threadsafe_queue{
             if(head.get()==get_tail()){
                 return std::unique_ptr<node>();
             }
-            value=std::move(*head->state);//can be done outside the lock if the noexcept copy or move assignment is there extra overload
+            value=std::move(*head->data);//can be done outside the lock if the noexcept copy or move assignment is there extra overload
             return pop_head();
         }
     public:
@@ -85,17 +85,17 @@ void threadsafe_queue<T>::wait_and_pop(T& value){
 }
 
 template<typename T>
-std::shared_ptr<T> try_pop(){
+std::shared_ptr<T> threadsafe_queue<T>::try_pop(){
     std::unique_ptr<node> old_head = try_pop_head();
     return old_head ? old_head-> data : std::shared_ptr<T>();
 }
 template<typename T>
-bool try_pop(T& value){
+bool threadsafe_queue<T>::try_pop(T& value){
     std::unique_ptr<node> const old_head=try_pop_head(value);
-    return old_head;
+    return old_head!=nullptr;
 }
 template<typename T>
-bool empty(){
+bool threadsafe_queue<T>::empty(){
     std::lock_guard<std::mutex> head_lock(head_mutex);
     return (head.get()==get_tail());
 }
