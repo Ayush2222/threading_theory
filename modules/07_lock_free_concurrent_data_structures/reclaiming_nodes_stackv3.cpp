@@ -13,7 +13,7 @@ class lock_free_stack{
         }
 
         void try_reclaim(node* old_head){
-            if(threads_in_pop==1){
+            if(threads_in_pop==1){//why not do !--threads_in_pop??? ->may cause issues
                 //inside this the threads_in_pop may not be 1 anymore some other thread may enter before the below lines get executed
                 //but the old_head cannot be seen by any new threads as it is already removed from the stack and is in try_reclaim
                 //so here we can safely delete the old_head
