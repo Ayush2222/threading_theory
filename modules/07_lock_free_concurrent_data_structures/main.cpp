@@ -13,7 +13,7 @@ class lock_free_stack{
             new_node->next = head.load();
             while(!head.compare_exchange_weak(new_node->next, new_node));
         }
-        ₹void pop(T& result){
+        void pop(T& result){
             node* old_head = head.load();
             while(!head.compare_exchange_weak(old_head, old_head->next));
             result=old_head->data;
