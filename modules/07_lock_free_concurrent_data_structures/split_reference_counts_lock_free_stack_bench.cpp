@@ -81,8 +81,8 @@ public:
 // Benchmark Configuration (constexpr)
 // ============================================================================
 constexpr std::size_t kNumRuns        = 5;       // Repeated benchmark runs per thread count
-constexpr std::size_t kOpsPerThread   = 50'000;  // Push+Pop pairs measured per thread per run
-constexpr std::size_t kWarmupOps      = 5'000;   // Unmeasured warm-up pairs per thread
+constexpr std::size_t kOpsPerThread   = 50'00000;  // Push+Pop pairs measured per thread per run
+constexpr std::size_t kWarmupOps      = 5'00000;   // Unmeasured warm-up pairs per thread
 constexpr std::size_t kPrefillCount   = 1'024;   // Initial nodes so pop() rarely hits empty
 constexpr std::array<std::size_t, 4> kThreadCounts = {1, 2, 4, 8};
 
