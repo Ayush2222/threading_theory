@@ -28,8 +28,12 @@ else
     sudo apt-get install -y gcc-13 g++-13
 fi
 
-echo "==> [4/6] Installing LLVM/Clang analysis tools (clang, llvm-mca, llvm-objdump)..."
-sudo apt-get install -y clang llvm
+echo "==> [4/6] Installing LLVM/Clang analysis tools + libc++ (clang, llvm-mca, llvm-objdump, libc++)..."
+sudo apt-get install -y \
+    clang \
+    llvm \
+    libc++-dev \
+    libc++abi-dev
 
 echo "==> [5/6] Installing hyperfine (CLI benchmarking)..."
 if apt-cache show hyperfine >/dev/null 2>&1; then
@@ -80,11 +84,21 @@ check_tool "setarch"   "setarch --version"
 check_tool "hyperfine" "hyperfine --version"
 check_tool "perf"      "perf --version"
 
+if printf '#include <iostream>\nint main(){}\n' | clang++ -x c++ -std=c++20 -stdlib=libc++ - -o /tmp/libcxx_check 2>/dev/null; then
+    printf "  [OK]   %-12s -> clang++ -stdlib=libc++ works\n" "libc++"
+    rm -f /tmp/libcxx_check
+else
+    printf "  [MISS] %-12s\n" "libc++"
+fi
+
 echo ""
 echo "==> Setup complete!"
 echo "Next steps in your repo:"
 echo "  rm -rf build build-*"
 echo "  ./run.sh tsan 06_lock_based_concurrent_data_structures"
+echo ""
+echo "Note: To compile with Clang's libc++:"
+echo "  clang++ -std=c++20 -O3 -stdlib=libc++ -pthread your_file.cpp"
 echo ""
 echo "Note: If 'perf' reports permission errors on EC2, run:"
 echo "  sudo sysctl -w kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0"
