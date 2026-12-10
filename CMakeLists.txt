@@ -36,6 +36,10 @@ target_include_directories(concurrency_lab INTERFACE
 )
 target_link_libraries(concurrency_lab INTERFACE Threads::Threads concurrency_warnings)
 
+if(UNIX AND NOT APPLE)
+    target_link_libraries(concurrency_lab INTERFACE atomic)
+endif()
+
 enable_testing()
 add_subdirectory(modules)
 add_subdirectory(tests)
