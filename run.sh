@@ -32,7 +32,7 @@ if [[ -n "${ARG}" && "${ARG}" == *.cpp ]]; then
         *)       echo "Error: unknown preset '${PRESET}' (use tsan, asan, or release)" >&2; exit 1 ;;
     esac
 
-    "${CXX}" "${FLAGS[@]}" -Iinclude "${ARG}" -o "${BIN}"
+    "${CXX}" "${FLAGS[@]}" -Iinclude "${ARG}" -o "${BIN}" -latomic
     run_cmd "${BIN}"
     exit 0
 fi

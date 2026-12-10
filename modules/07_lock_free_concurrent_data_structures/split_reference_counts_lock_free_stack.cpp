@@ -5,18 +5,19 @@ template<typename T>
 class lock_free_stack{
     private:
         struct node;
-        struct counted_node_ptr{
+        struct counted_node_ptr{//a pointer to a node along with a external count of the total number of references ever acquired to ptr
             int external_count;
             node* ptr;
         };
         struct node{
             std::shared_ptr<T> data;
             std::atomic<int> internal_count;
-            counted_node_ptr next;
+            counted_node_ptr next;//contains a pointer to the next node in stack and a external count which is the count of the number of threads that have read the next node or holds a ptr to the next node
             node(const T& data_): data(std::make_shared<T>(data_)), internal_count(0) {}
         };
-        std::atomic<counted_node_ptr> head;
-
+        std::atomic<counted_node_ptr> head;//is a counted_node_ptr with ptr to a node which is the head_node and a external count which keeps count of all the threads that have ever read a ptr to the head node
+        
+        
         void increase_head_count(counted_node_ptr& old_counter){
             counted_node_ptr new_counter;//declared a new counted node ptr 
             
@@ -32,6 +33,7 @@ class lock_free_stack{
             //we need to change the old counter also as when compare_exchange_strong returns true the old_counter = head but the old_counter is not changed to the new properties of the new_counter ie the external count
             old_counter.external_count = new_counter.external_count;//requires the old_counter obj to be not null
         }
+
     public:
         ~lock_free_stack(){
             while(pop());
@@ -39,8 +41,8 @@ class lock_free_stack{
         void push(const T& data){
             counted_node_ptr new_node;
             new_node.ptr = new node(data);
-            new_node.external_count = 1;
-            new_node.ptr->next = head.load();
+            new_node.external_count = 1;//refers to the number of readers of this new node which is the new_node itself right now = 1
+            new_node.ptr->next = head.load();//setting the new_node.ptr = node* and in node* we are acessing next which is a counted_node_ptr which points to null right now so we are setting it to = head's external_count and head's ptr  
             while(!head.compare_exchange_weak(new_node.ptr->next, new_node));
          }
         std::shared_ptr<T> pop(){
@@ -54,7 +56,9 @@ class lock_free_stack{
                     std::shared_ptr<T> res;
                     res.swap(ptr->data);
                     const int count_increase = old_head.external_count-2;//-1 due to head ptr itself and -1 due to increase_head_count(old_head) in this itself
-                    if(ptr->internal_count.fetch_add(count_increase)==-count_increase)//net = 0 -> delete else not delete some other thread will delete that is currently at or before the init of ptr and after increase head count step
+                    if(ptr->internal_count.fetch_add(count_increase)==-count_increase)
+                    //net = 0 -> delete else not delete some other thread will delete that is currently at or before the init of ptr and after increase head count step
+                    //fetch_add also changes the internal count of this node to check if this is the last node holding the ptr to this node
                         delete ptr;
                     return res;
                 }else if(ptr->internal_count.fetch_sub(1)==1)//-=1 due to increase_head_count(old_head) and true -> due to some other thread already popped this node then this thread should delete as it had increased the count forcing other thread not to delete
@@ -66,7 +70,7 @@ class lock_free_stack{
 #include <iostream>
 using namespace std;
 int main(){
-    struct node{
+    struct alignas(16) node{
         int x;
         void* y;
     };
