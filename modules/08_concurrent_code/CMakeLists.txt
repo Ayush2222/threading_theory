@@ -1,0 +1,3 @@
+add_executable(08_concurrent_code main.cpp)
+target_link_libraries(08_concurrent_code PRIVATE concurrency_lab)
+add_test(NAME module_08_concurrent_code COMMAND 08_concurrent_code)
