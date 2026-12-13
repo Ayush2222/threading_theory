@@ -137,7 +137,7 @@ int main(){
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<> dist(1,1000000);
-    for(int count = 1; count <= 1e9;count*=10){
+    for(int count = 1; count <= 1e3;count*=10){
         auto st = std::chrono::high_resolution_clock::now();
         std::list<int> v;
         for(int i=0;i<count;i++) v.push_back(dist(gen));
