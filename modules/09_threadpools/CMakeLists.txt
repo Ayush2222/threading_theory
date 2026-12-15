@@ -1,0 +1,3 @@
+add_executable(09_threadpools main.cpp)
+target_link_libraries(09_threadpools PRIVATE concurrency_lab)
+add_test(NAME module_09_threadpools COMMAND 09_threadpools)
