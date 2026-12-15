@@ -1,3 +1,4 @@
+/*
 class threadpool{
     std::atomic_bool done;
     threadsafe_queue<std::function<void()> > work_queue;
@@ -32,3 +33,5 @@ class threadpool{
         work_queue.push(std::function<void()>(f));
     }
 };
+*/
+int main(){return 0;}

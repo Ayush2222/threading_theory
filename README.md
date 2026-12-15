@@ -20,17 +20,10 @@ cpp20-concurrency-lab/
 ├── include/concurrency_lab/      # Reusable project-wide concurrency headers
 ├── modules/                      # Topic-isolated concurrency modules and book listings
 │   ├── CMakeLists.txt
-│   ├── 01_thread_lifecycle/
-│   ├── 02_cooperative_cancellation/
-│   ├── 03_mutex_and_deadlocks/
-│   ├── 04_interruptible_queue/
-│   ├── 05_cpp20_sync_primitives/
-│   └── 06_cancellable_thread_pool/
-├── tests/                        # Cross-module regression tests (CTest)
+│   ├── All the modules...
+├── tests/                        # Cross-module regression tests (CTest) // in development
 │   ├── CMakeLists.txt
 │   └── test_concurrency.cpp
-└── docs/
-    └── learning-log.md           # Sanitizer traces, race post-mortems, and study notes
 ```
 
 ---
@@ -39,12 +32,15 @@ cpp20-concurrency-lab/
 
 | Module | Topic | Focus Areas | Status |
 | :--- | :--- | :--- | :--- |
-| `01_thread_lifecycle` | Thread Lifecycle | `std::thread`, `std::jthread`, RAII ownership, joining invariants | Done |
-| `02_cooperative_cancellation` | Cooperative Cancellation | `std::stop_source`, `std::stop_token`, `std::stop_callback` | Done |
+| `01_thread_lifecycle` | Thread Lifecycle | `std::thread`, `std::jthread`, RAII ownership, joining invariants | Completed |
+| `02_cooperative_cancellation` | Cooperative Cancellation | `std::stop_source`, `std::stop_token`, `std::stop_callback` | Completed |
 | `03_mutex_and_deadlocks` | Mutexes & Deadlocks | Data races, `std::mutex`, `std::scoped_lock`, `std::shared_mutex`, lock ordering | Completed |
-| `04_interruptible_queue` | Interruptible Queue | `std::condition_variable_any`, bounded/unbounded producer-consumer queues | Completed |
-| `05_cpp20_sync_primitives` | C++20 Sync Primitives | `std::latch`, `std::barrier`, `std::counting_semaphore` | Active |
-| `06_cancellable_thread_pool` | Cancellable Thread Pool | Work dispatch, graceful shutdown, exception propagation | Planned |
+| `04_synchronizing_concurrent_operations` | Synchronizing Concurrent Operations | `std::condition_variable`, `std::future`, `std::promise`, `std::packaged_task`, `std::async`, `std::latch`, `std::barrier` | Completed |
+| `05_atomic` | C++ Memory Model & Atomics | `std::atomic`, `std::atomic_flag`, memory orderings (`relaxed`, `acquire`/`release`, `acq_rel`, `seq_cst`), CAS, fences | Completed |
+| `06_lock_based_concurrent_data_structures` | Lock-Based Concurrent Data Structures | Thread-safe stack & queue, fine-grained locking, dummy nodes, concurrent lookup table & list | Completed |
+| `07_lock_free_concurrent_data_structures` | Lock-Free Concurrent Data Structures | Lock-free stack, SPSC & general lock-free queues, CAS loops, memory reclamation, ABA problem | Completed |
+| `08_concurrent_code` | Designing Concurrent Code | Parallel algorithms (`for_each`, `find`, `partial_sum`, quicksort), false sharing, cache-line alignment, exception safety | Completed |
+| `09_threadpools` | Thread Pools & Thread Management | Fixed & work-stealing thread pools, waitable tasks (`std::future`), local work queues, interruptible threads | Completed |
 
 ---
 
@@ -104,12 +100,6 @@ Standalone binaries compile into `build/single/<preset>/` (gitignored) with `-Ii
 
 ---
 
-## Daily Development Workflow
-
-1. **Experiment:** Add or edit `.cpp` files inside the active module folder under `modules/` and run them immediately with `./run.sh tsan <file.cpp>` and `./run.sh asan <file.cpp>`.
-2. **Consolidate:** Move the finalized, race-free chapter implementation into the module's `main.cpp` (and reusable headers into `include/concurrency_lab/`), and document key TSan/ASan findings in `docs/learning-log.md`.
-3. **Verify globally:**
-
 ```bash
 ./run.sh tsan && ./run.sh asan && ./run.sh release
 ```
@@ -142,13 +132,3 @@ add_subdirectory(04_interruptible_queue)
 ## CI/CD
 
 GitHub Actions (`.github/workflows/ci.yml`) runs automatically on pushes and pull requests to `main` across a 3-preset matrix (`release`, `tsan`, `asan`) with `fail-fast: false`, ensuring every sanitizer report is captured independently on each run.
-
----
-
-## Cleaning Build Artifacts
-
-All compiled outputs, object files, and CMake caches live inside `build/` (ignored by Git) and can be safely removed at any time:
-
-```bash
-rm -rf build
-```
